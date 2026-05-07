@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Subjects</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="glass-card">
+        <h1>Manage Subjects</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="subject-form">
+            <input type="text" name="subject_name" placeholder="Subject Name" required>
+            <button type="submit">Add Subject</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Action</th>
+            </tr>
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.subject_name }}</td>
+                <td>
+                    <a class="delete-btn" href="{{ url_for('teacher.delete_subject', subject_id=subject.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a class="btn" href="{{ url_for('teacher.teacher_dashboard') }}">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

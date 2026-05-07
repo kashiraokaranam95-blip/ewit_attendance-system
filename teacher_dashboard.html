@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <img src="{{ url_for('static', filename='images/ewit_logo.webp') }}" alt="EWIT College Logo" class="logo">
+    <h1>EWIT STUDENT ATTENDENCE MANAGEMENT SYSTEM</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% endwith %}
+
+    <div class="glass-card">
+        <h2>Subject Attendance Summary</h2>
+        <p><strong>Overall Attendance Across Your Subjects:</strong> {{ overall.overall_percentage or 0 }}%</p>
+        <p><strong>Total Classes Marked:</strong> {{ stats.total_classes or 0 }}</p>
+        <p><strong>Total Present:</strong> {{ stats.total_present or 0 }}</p>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Attendance %</th>
+                <th>Actions</th>
+            </tr>
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.subject_name }}</td>
+                <td>{{ subject.attendance_percentage or 0 }}%</td>
+                <td>
+                    <a class="subject-btn" href="{{ url_for('teacher.mark_attendance', subject_id=subject.id) }}">Mark Attendance</a>
+                    <a class="subject-btn" href="{{ url_for('teacher.subject_report', subject_id=subject.id) }}">View Subject Report</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="actions">
+            <a class="btn" href="{{ url_for('teacher.manage_students') }}">Manage Students</a>
+            <a class="btn" href="{{ url_for('teacher.manage_subjects') }}">Manage Subjects</a>
+            <a class="btn" href="{{ url_for('teacher.report') }}">View All Attendance</a>
+            <a class="btn" href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

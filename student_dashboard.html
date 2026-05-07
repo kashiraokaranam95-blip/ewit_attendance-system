@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <img src="{{ url_for('static', filename='images/ewit_logo.webp') }}" alt="EWIT College Logo" class="logo">
+    <h1>Welcome {{ session.student_name }}</h1>
+
+    <div class="glass-card">
+        <h2>Overall Attendance: {{ overall.overall_percentage or 0 }}%</h2>
+
+        <h3>Attendance by Subject</h3>
+        {% if records %}
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Present</th>
+                <th>Total</th>
+                <th>Percentage</th>
+            </tr>
+
+            {% for row in records %}
+            <tr>
+                <td>{{ row.subject_name }}</td>
+                <td>{{ row.presents }}</td>
+                <td>{{ row.total_classes }}</td>
+                <td>{{ row.percentage }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No attendance records found yet.</p>
+        {% endif %}
+
+        <a href="{{ url_for('auth.logout') }}" class="btn">Logout</a>
+    </div>
+</div>
+</body>
+</html>

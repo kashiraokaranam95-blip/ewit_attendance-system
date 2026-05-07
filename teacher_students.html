@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="glass-card">
+        <h1>Manage Students</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="student-form">
+            <input type="text" name="student_id" placeholder="Student ID" required>
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Add Student</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>
+                    <a class="delete-btn" href="{{ url_for('teacher.delete_student', student_id=student.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a class="btn" href="{{ url_for('teacher.teacher_dashboard') }}">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>
